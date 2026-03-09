@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سيرة ذاتية تفاعلية | الجوهرة العتيبي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Changa:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg1:#071018;
+      --bg2:#0d1722;
+      --bg3:#152231;
+      --card:#06090e;
+      --card2:#0b1017;
+      --line:rgba(255,255,255,.08);
+      --line2:rgba(196,226,255,.11);
+      --text:#f4f8ff;
+      --muted:#b8c7d8;
+      --blue:#8bc8ff;
+      --blue2:#d7f0ff;
+      --shadow:0 20px 45px rgba(0,0,0,.45);
+      --radius:28px;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:"Tajawal",sans-serif;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(174,219,255,.28), transparent 20%),
+        radial-gradient(circle at 85% 10%, rgba(160,200,255,.14), transparent 18%),
+        radial-gradient(circle at 50% 80%, rgba(97,148,199,.18), transparent 24%),
+        linear-gradient(180deg,#8fa7b6 0%, #2a3845 28%, #0c141d 100%);
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:18px;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(60px) scale(.96);
+      transition:
+        opacity 1.05s cubic-bezier(.19,1,.22,1),
+        transform 1.05s cubic-bezier(.19,1,.22,1),
+        filter 1.05s cubic-bezier(.19,1,.22,1);
+      filter:blur(8px);
+      will-change:transform, opacity, filter;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0) scale(1);
+      filter:blur(0);
+    }
+
+    .slide-left{
+      opacity:0;
+      transform:translateX(-50px);
+      transition:all 1s cubic-bezier(.19,1,.22,1);
+      filter:blur(8px);
+    }
+
+    .slide-left.active{
+      opacity:1;
+      transform:translateX(0);
+      filter:blur(0);
+    }
+
+    .slide-right{
+      opacity:0;
+      transform:translateX(50px);
+      transition:all 1s cubic-bezier(.19,1,.22,1);
+      filter:blur(8px);
+    }
+
+    .slide-right.active{
+      opacity:1;
+      transform:translateX(0);
+      filter:blur(0);
+    }
+
+    .scale-in{
+      opacity:0;
+      transform:scale(.85);
+      transition:all 1s cubic-bezier(.19,1,.22,1);
+      filter:blur(8px);
+    }
+
+    .scale-in.active{
+      opacity:1;
+      transform:scale(1);
+      filter:blur(0);
+    }
+
+    .main-image{
+      position:absolute;
+      right:45px;
+      top:0;
+      width:240px;
+      height:350px;
+      overflow:hidden;
+      border-radius:26px;
+      filter:drop-shadow(0 18px 30px rgba(0,0,0,.42));
+      opacity:0;
+      transform:translateY(110px) scale(.88);
+      transition:
+        transform 1.8s cubic-bezier(.19,1,.22,1),
+        opacity 1.8s cubic-bezier(.19,1,.22,1),
+        filter 1.8s cubic-bezier(.19,1,.22,1);
+      will-change:transform, opacity;
+    }
+
+    .main-image.active{
+      opacity:1;
+      transform:translateY(0) scale(1);
+      filter:drop-shadow(0 26px 40px rgba(0,0,0,.48));
+    }
+
+    .action-box{
+      position:absolute;
+      left:18px;
+      bottom:26px;
+      padding:12px;
+      border-radius:24px;
+      background:rgba(18,25,34,.88);
+      border:1px solid rgba(255,255,255,.07);
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      box-shadow:var(--shadow);
+      opacity:0;
+      transform:translateY(50px) scale(.92);
+      transition:all 1.1s cubic-bezier(.19,1,.22,1);
+      will-change:transform, opacity;
+    }
+
+    .action-box.active{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    .phone{
+      width:430px;
+      min-height:932px;
+      border-radius:46px;
+      overflow:hidden;
+      position:relative;
+      background:
+        radial-gradient(circle at 30% 10%, rgba(193,232,255,.16), transparent 22%),
+        radial-gradient(circle at 80% 70%, rgba(165,210,255,.07), transparent 20%),
+        linear-gradient(180deg, rgba(8,12,17,.96), rgba(6,9,13,.98));
+      box-shadow:
+        0 25px 60px rgba(0,0,0,.5),
+        inset 0 1px 0 rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.06);
+      padding:12px 12px 20px;
+      transition:.3s ease;
+    }
+
+    .notch{
+      width:180px;
+      height:28px;
+      background:#020406;
+      margin:0 auto 12px;
+      border-radius:0 0 20px 20px;
+      box-shadow:inset 0 -1px 0 rgba(255,255,255,.05);
+    }
+
+    .topnav{
+      background:linear-gradient(180deg, rgba(29,39,51,.98), rgba(16,24,33,.96));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:999px;
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      box-shadow:var(--shadow);
+    }
+
+    .hamburger{
+      width:20px;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      flex-shrink:0;
+      cursor:pointer;
+    }
+
+    .hamburger span{
+      display:block;
+      width:100%;
+      height:2px;
+      border-radius:99px;
+      background:#fff;
+    }
+
+    .navlinks{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:center;
+      font-size:12px;
+      font-weight:800;
+      color:#f2f7ff;
+    }
+
+    .navlinks button{
+      background:none;
+      border:none;
+      color:inherit;
+      font:inherit;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .navlinks button:hover{
+      opacity:.75;
+      transform:translateY(-1px);
+    }
+
+    .capsules{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin:10px 14px 12px;
+    }
+
+    .capsule{
+      height:28px;
+      border-radius:999px;
+      background:linear-gradient(180deg, rgba(196,226,255,.18), rgba(85,116,139,.18));
+      border:1px solid rgba(255,255,255,.06);
+    }
+
+    .portfolio-title{
+      height:54px;
+      margin:0 42px 12px;
+      border-radius:999px;
+      background:linear-gradient(180deg, rgba(36,47,61,.96), rgba(16,22,31,.96));
+      border:1px solid rgba(255,255,255,.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      letter-spacing:6px;
+      font-weight:900;
+      font-size:14px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:110px 1fr;
+      gap:14px;
+      position:relative;
+      z-index:3;
+    }
+
+    .left-card{
+      background:linear-gradient(180deg, rgba(4,7,11,.98), rgba(10,15,22,.95));
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:30px;
+      padding:14px 10px;
+      min-height:270px;
+      box-shadow:var(--shadow);
+    }
+
+    .mini-avatar{
+      width:84px;
+      height:84px;
+      border-radius:50%;
+      overflow:hidden;
+      margin:0 auto 12px;
+      border:2px solid rgba(229,241,255,.35);
+      box-shadow:0 0 0 6px rgba(169,208,236,.12);
+    }
+
+    .mini-avatar img,
+    .main-image img,
+    .about-photo img,
+    .right-gallery img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .social-box{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .social-box button{
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:#fff;
+      cursor:pointer;
+      font-size:16px;
+      transition:.2s;
+    }
+
+    .social-box button:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.08);
+    }
+
+    .small-name{
+      text-align:center;
+      font-size:13px;
+      color:#edf5ff;
+      margin-bottom:12px;
+    }
+
+    .new-post{
+      border-top:1px solid rgba(255,255,255,.06);
+      padding-top:12px;
+      text-align:center;
+    }
+
+    .new-post button{
+      background:none;
+      border:none;
+      color:#eaf3ff;
+      font:inherit;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:4px;
+      width:100%;
+    }
+
+    .main-card{
+      position:relative;
+      overflow:hidden;
+      min-height:270px;
+      border-radius:34px;
+      background:linear-gradient(180deg, rgba(3,5,8,.98), rgba(10,14,20,.98));
+      border:1px solid rgba(255,255,255,.08);
+      padding:18px 18px 16px;
+      box-shadow:var(--shadow);
+    }
+
+    .dots{
+      position:absolute;
+      left:16px;
+      top:16px;
+      display:flex;
+      gap:8px;
+    }
+
+    .dots span{
+      width:13px;
+      height:13px;
+      border-radius:50%;
+      background:rgba(240,246,255,.85);
+      box-shadow:0 0 12px rgba(205,230,255,.3);
+    }
+
+    .main-name{
+      margin-top:46px;
+      font-family:"Changa",sans-serif;
+      font-size:44px;
+      line-height:1;
+      font-weight:800;
+      letter-spacing:.5px;
+      margin-bottom:12px;
+    }
+
+    .main-role{
+      font-size:18px;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .main-desc{
+      font-size:15px;
+      line-height:1.8;
+      color:var(--muted);
+      max-width:88%;
+    }
+
+    .center-area{
+      position:relative;
+      height:320px;
+      margin-top:-40px;
+      z-index:4;
+    }
+
+    .main-image img{
+      object-position:center top;
+    }
+
+    .status-bar{
+      position:absolute;
+      left:55px;
+      top:28px;
+      width:126px;
+      height:44px;
+      border-radius:18px;
+      background:rgba(4,8,12,.95);
+      border:1px solid rgba(255,255,255,.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      box-shadow:var(--shadow);
+      font-size:14px;
+    }
+
+    .floating-name{
+      position:absolute;
+      left:135px;
+      top:176px;
+      background:#216de4;
+      color:white;
+      font-size:13px;
+      font-weight:800;
+      padding:8px 16px;
+      border-radius:10px;
+      box-shadow:0 12px 25px rgba(33,109,228,.35);
+      border:none;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .floating-name:hover{
+      transform:translateY(-2px) scale(1.03);
+    }
+
+    .round-action{
+      width:52px;
+      height:52px;
+      border-radius:18px;
+      border:none;
+      cursor:pointer;
+      font-size:22px;
+      color:#fff;
+      background:rgba(255,255,255,.05);
+      transition:.2s;
+    }
+
+    .round-action:hover{
+      transform:translateY(-2px) scale(1.04);
+    }
+
+    .green{ background:#22be5e; }
+    .blue{ background:#2187ff; }
+
+    .middle-tools{
+      display:grid;
+      grid-template-columns:62px 1fr 78px;
+      gap:10px;
+      margin-top:-20px;
+      position:relative;
+      z-index:6;
+      margin-bottom:12px;
+      align-items:stretch;
+    }
+
+    .side-toolbox,
+    .right-toolbox{
+      background:linear-gradient(180deg, rgba(17,27,36,.96), rgba(9,14,21,.96));
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .side-toolbox{
+      padding:16px 10px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      font-size:22px;
+    }
+
+    .side-toolbox button,
+    .right-toolbox button{
+      background:none;
+      border:none;
+      color:#edf5ff;
+      cursor:pointer;
+      font:inherit;
+      transition:.2s;
+    }
+
+    .side-toolbox button:hover,
+    .right-toolbox button:hover{
+      transform:scale(1.08);
+      opacity:.8;
+    }
+
+    .select-box{
+      height:118px;
+    }
+
+    .select-top{
+      border-radius:18px;
+      overflow:hidden;
+      background:rgba(4,7,10,.96);
+      border:1px solid rgba(255,255,255,.07);
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+
+    .select-top button{
+      padding:13px 6px;
+      border:none;
+      background:none;
+      color:#fff;
+      font-family:inherit;
+      font-size:15px;
+      cursor:pointer;
+      border-left:1px solid rgba(255,255,255,.08);
+      transition:.2s;
+    }
+
+    .select-top button:hover{
+      background:rgba(255,255,255,.04);
+    }
+
+    .select-top button:last-child{
+      border-left:none;
+    }
+
+    .slider-area{
+      width:220px;
+      height:22px;
+      background:rgba(0,0,0,.7);
+      border-radius:999px;
+      margin:0 auto;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .slider-fill{
+      width:90px;
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(223,240,255,.22), rgba(113,143,165,.35));
+      position:absolute;
+      right:40px;
+      top:0;
+      transition:width .35s ease;
+    }
+
+    .right-toolbox{
+      padding:16px 8px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-around;
+      align-items:center;
+      font-size:22px;
+    }
+
+    .tabs{
+      display:grid;
+      grid-template-columns:150px 1fr 108px;
+      gap:12px;
+      margin-bottom:12px;
+      position:relative;
+      z-index:6;
+    }
+
+    .pill-btn,
+    .photo-btn{
+      height:42px;
+      border-radius:999px;
+      background:rgba(3,5,8,.96);
+      border:1px solid rgba(255,255,255,.08);
+      color:#eef5ff;
+      font-weight:900;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .pill-btn:hover,
+    .photo-btn:hover{
+      opacity:.85;
+      transform:translateY(-1px);
+    }
+
+    .intro-title{
+      display:flex;
+      align-items:center;
+      font-family:"Changa",sans-serif;
+      font-size:26px;
+      line-height:1;
+      font-weight:800;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 90px;
+      gap:12px;
+      position:relative;
+      z-index:6;
+    }
+
+    .about-card{
+      border-radius:28px;
+      background:linear-gradient(180deg, rgba(13,20,29,.96), rgba(7,11,17,.97));
+      border:1px solid rgba(255,255,255,.08);
+      padding:14px;
+      display:grid;
+      grid-template-columns:132px 1fr;
+      gap:14px;
+      box-shadow:var(--shadow);
+      min-height:215px;
+    }
+
+    .about-photo{
+      width:132px;
+      height:170px;
+      overflow:hidden;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .about-text h3{
+      font-size:24px;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+
+    .about-text p{
+      font-size:15px;
+      line-height:1.85;
+      color:var(--muted);
+    }
+
+    .right-gallery{
+      border-radius:24px;
+      background:linear-gradient(180deg, rgba(16,24,34,.97), rgba(8,13,19,.97));
+      border:1px solid rgba(255,255,255,.08);
+      padding:8px;
+      box-shadow:var(--shadow);
+    }
+
+    .right-gallery .inner{
+      width:100%;
+      height:186px;
+      border-radius:16px;
+      overflow:hidden;
+    }
+
+    .bottom-line{
+      margin-top:14px;
+      border-radius:999px;
+      background:rgba(3,5,8,.98);
+      border:1px solid rgba(255,255,255,.08);
+      text-align:center;
+      padding:14px 18px;
+      font-size:13px;
+      letter-spacing:3px;
+      font-weight:900;
+      box-shadow:var(--shadow);
+    }
+
+    .footer-shapes{
+      margin-top:16px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:22px;
+    }
+
+    .shape-dot{
+      width:15px;
+      height:15px;
+      border-radius:50%;
+      background:rgba(245,248,255,.92);
+      box-shadow:0 0 10px rgba(255,255,255,.3);
+    }
+
+    .shape-bar{
+      width:210px;
+      height:24px;
+      border-radius:999px;
+      background:#020406;
+      border:1px solid rgba(255,255,255,.05);
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.6);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:1000;
+      padding:20px;
+      backdrop-filter:blur(4px);
+    }
+
+    .modal.active{
+      display:flex;
+      animation:fadeIn .25s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    .modal-box{
+      width:min(400px, 100%);
+      background:#0b1118;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:0 25px 60px rgba(0,0,0,.45);
+      text-align:center;
+      animation:modalUp .35s ease;
+    }
+
+    @keyframes modalUp{
+      from{opacity:0; transform:translateY(18px) scale(.96);}
+      to{opacity:1; transform:translateY(0) scale(1);}
+    }
+
+    .modal-box h3{
+      font-size:24px;
+      margin-bottom:10px;
+    }
+
+    .modal-box p{
+      color:var(--muted);
+      line-height:1.9;
+      margin-bottom:18px;
+    }
+
+    .modal-box button{
+      border:none;
+      background:linear-gradient(135deg, #7fc3ff, #cbeaff);
+      color:#08101a;
+      font-weight:900;
+      padding:12px 18px;
+      border-radius:14px;
+      cursor:pointer;
+    }
+
+    @media (max-width:480px){
+      body{
+        padding:0;
+      }
+
+      .phone{
+        width:100vw;
+        min-height:100vh;
+        border-radius:0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone" id="phoneCard">
+    <div class="notch reveal"></div>
+
+    <div class="topnav reveal">
+      <div class="hamburger sfx-click" onclick="showMessage('القائمة', 'القائمة الجانبية جاهزة ويمكننا لاحقًا ربطها بقائمة منسدلة حقيقية.')">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="navlinks">
+        <button class="sfx-click" onclick="scrollToSection('heroSection')">الرئيسية</button>
+        <button class="sfx-click" onclick="scrollToSection('aboutSection')">نبذة</button>
+        <button class="sfx-click" onclick="showMessage('الكتابة', 'هذه المرشحة تعمل في كتابة المحتوى وصياغة الهوية التحريرية.')">الكتابة</button>
+        <button class="sfx-click" onclick="showMessage('التصميم', 'لديها خبرة في التنسيق البصري وصناعة محتوى الحملات الرقمية.')">التصميم</button>
+        <button class="sfx-click" onclick="showMessage('الأعمال', 'يمكن إضافة قسم أعمال حقيقي هنا وربطه بمشاريع أو روابط خارجية.')">الأعمال</button>
+        <button class="sfx-click" onclick="showMessage('الحساب', 'يمكن لاحقًا ربط هذا الزر بنموذج تواصل أو صفحة بيانات إضافية.')">الحساب</button>
+      </div>
+    </div>
+
+    <div class="capsules reveal">
+      <div class="capsule"></div>
+      <div class="capsule"></div>
+    </div>
+
+    <div class="portfolio-title scale-in">PORTOFOLIO</div>
+
+    <section class="hero" id="heroSection">
+      <div class="left-card slide-left">
+        <div class="mini-avatar">
+          <img src="https://b.top4top.io/p_3720e79na1.png" alt="صورة شخصية">
+        </div>
+
+        <div class="social-box">
+          <button class="sfx-click" onclick="showMessage('انستجرام', 'هنا يمكن وضع رابط إنستجرام الحقيقي للمرشحة.')">◎</button>
+          <button class="sfx-click" onclick="showMessage('فيسبوك', 'هنا يمكن وضع رابط فيسبوك الحقيقي للمرشحة.')">f</button>
+        </div>
+
+        <div class="small-name">الجوهرة العتيبي</div>
+
+        <div class="new-post">
+          <button class="sfx-click" onclick="showMessage('منشور جديد', 'يمكن استخدام هذا الزر لعرض آخر إنجاز أو آخر مشروع تم نشره.')">
+            <span style="font-size:24px;">🔔</span>
+            <span>منشور جديد</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="main-card slide-right">
+        <div class="dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="main-name">الجوهرة<br>العتيبي</div>
+        <div class="main-role">أخصائية محتوى إبداعي</div>
+        <div class="main-desc">
+          متخصصة في كتابة المحتوى التسويقي وصناعة الأفكار الإبداعية وإدارة الهوية النصية
+          للعلامات الحديثة داخل السوق السعودي بأسلوب منظم واحترافي.
+        </div>
+      </div>
+    </section>
+
+    <div class="center-area reveal">
+      <div class="main-image" id="mainImage">
+        <img src="https://b.top4top.io/p_3720e79na1.png" alt="الصورة الرئيسية">
+      </div>
+
+      <div class="status-bar scale-in">
+        <span>▮▮▮</span>
+        <span>◔</span>
+        <span>▭</span>
+      </div>
+
+      <button class="floating-name scale-in sfx-click" onclick="showMessage('الاسم', 'الجوهرة العتيبي — أخصائية محتوى إبداعي وتطوير هوية تحريرية.')">
+        الجوهرة
+      </button>
+
+      <div class="action-box" id="actionBox">
+        <button class="round-action sfx-click" onclick="showMessage('السفر', 'يمكن استخدام هذا الزر لاحقًا لعرض الاستعداد للعمل أو الانتقال.')">✈</button>
+        <button class="round-action green sfx-click" onclick="showMessage('الاتصال', 'يمكن ربط هذا الزر لاحقًا برقم واتساب أو اتصال مباشر.')">◉</button>
+        <button class="round-action sfx-click" onclick="showMessage('الإعدادات', 'زر إعدادات تجميلي داخل القالب ويمكن تخصيصه لاحقًا.')">⌁</button>
+        <button class="round-action blue sfx-click" onclick="showMessage('البلوتوث', 'هذا الزر تفاعلي حاليًا كجزء من نفس ستايل القالب المرجعي.')">⌘</button>
+      </div>
+    </div>
+
+    <div class="middle-tools reveal">
+      <div class="side-toolbox slide-left">
+        <button class="sfx-click" onclick="changeFontSize(1)">Aa</button>
+        <button class="sfx-click" onclick="showMessage('المرونة', 'واجهة مرنة متجاوبة مع الهاتف.')">∞</button>
+        <button class="sfx-click" onclick="showMessage('النوافذ', 'يمكن تحويل هذا العنصر لاحقًا لقائمة أقسام.')">⌗</button>
+        <button class="sfx-click" onclick="showMessage('التركيز', 'واجهة تفاعلية بطابع حديث.')">◉</button>
+        <button class="sfx-click" onclick="showMessage('التحكم', 'أزرار القالب تعمل حاليًا برسائل تفاعلية.')">⊖</button>
+        <button class="sfx-click" onclick="showMessage('الأوراق', 'يمكن إضافة قسم للسيرة PDF لاحقًا.')">▤</button>
+        <button class="sfx-click" onclick="showMessage('البصمة', 'يمكن استخدام هذا الزر لفتح الهوية أو التعريف.')">◎</button>
+        <button class="sfx-click" onclick="showMessage('الوضع', 'واجهة العرض الحالية مخصصة للموبايل.')">▢</button>
+        <button class="sfx-click" onclick="scrollToTop()">⌃</button>
+      </div>
+
+      <div class="select-box scale-in">
+        <div class="select-top">
+          <button class="sfx-click" onclick="selectText()">تحديد</button>
+          <button class="sfx-click" onclick="selectAllText()">تحديد الكل</button>
+          <button class="sfx-click" onclick="copyBio()">نسخ</button>
+        </div>
+
+        <div class="slider-area">
+          <div class="slider-fill" id="sliderFill"></div>
+        </div>
+      </div>
+
+      <div class="right-toolbox slide-right">
+        <button class="sfx-click" onclick="scrollToSection('heroSection')">⌂</button>
+        <button class="sfx-click" onclick="showMessage('الصوت', 'يمكن ربط هذا الزر بمقدمة صوتية أو فيديو تعريف لاحقًا.')">🔊</button>
+        <button class="sfx-click" onclick="showMessage('الأدوات', 'هذا الزر ديكوري تفاعلي ضمن نفس ستايل الواجهة.')">🛠</button>
+        <button class="sfx-click" onclick="showMessage('السرعة', 'يمكن لاحقًا إضافة تأثيرات حركية أكثر احترافية.')">⚡</button>
+      </div>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="pill-btn sfx-click" onclick="scrollToSection('aboutSection')">الملف الشخصي</button>
+      <div class="intro-title">قدمني<br>بنفسي</div>
+      <button class="photo-btn sfx-click" onclick="showMessage('الصور', 'يمكن وضع معرض صور إضافي أو صور أعمال حقيقية هنا.')">صور</button>
+    </div>
+
+    <section class="about-grid" id="aboutSection">
+      <div class="about-card slide-right">
+        <div class="about-photo">
+          <img src="https://b.top4top.io/p_3720e79na1.png" alt="صورة تعريفية">
+        </div>
+
+        <div class="about-text">
+          <h3>نبذة</h3>
+          <p id="bioText">
+            الجوهرة العتيبي من الكفاءات الشابة في مجال صناعة المحتوى الإبداعي.
+            تمتلك أسلوبًا واضحًا في كتابة النصوص التسويقية وتنسيق الرسائل البصرية
+            بما يخدم العلامة التجارية ويمنحها حضورًا احترافيًا وجذابًا.
+            تهتم بالتفاصيل وتتميز بالهدوء والتنظيم والقدرة على تحويل الفكرة
+            إلى محتوى أنيق ومؤثر ومناسب للجمهور المستهدف.
+          </p>
+        </div>
+      </div>
+
+      <div class="right-gallery slide-left">
+        <div class="inner">
+          <img src="https://b.top4top.io/p_3720e79na1.png" alt="صورة جانبية">
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-line scale-in">الابداع يلتقي بالوضوح والاحتراف</div>
+
+    <div class="footer-shapes reveal">
+      <div class="shape-dot"></div>
+      <div class="shape-bar"></div>
+      <div class="shape-dot"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h3 id="modalTitle">عنوان</h3>
+      <p id="modalText">محتوى</p>
+      <button class="sfx-click" onclick="closeModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    let currentFontSize = 15;
+    let sliderValue = 90;
+
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playClickSound(type = 'soft') {
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = type === 'bright' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(type === 'bright' ? 880 : 620, now);
+      osc.frequency.exponentialRampToValueAtTime(type === 'bright' ? 520 : 360, now + 0.06);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1800, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.04, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.1);
+    }
+
+    document.addEventListener('click', function(e) {
+      const target = e.target.closest('.sfx-click');
+      if (target) {
+        playClickSound('soft');
+      }
+    });
+
+    function showMessage(title, text){
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalText').textContent = text;
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal(){
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el){
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function scrollToTop(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyBio(){
+      const text = document.getElementById('bioText').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        showMessage('تم النسخ', 'تم نسخ النص التعريفي بنجاح.');
+      }).catch(() => {
+        showMessage('تعذر النسخ', 'المتصفح منع النسخ التلقائي. انسخ النص يدويًا.');
+      });
+    }
+
+    function selectText(){
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('bioText'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      showMessage('تم التحديد', 'تم تحديد النص التعريفي.');
+    }
+
+    function selectAllText(){
+      const range = document.createRange();
+      range.selectNode(document.body);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      showMessage('تحديد الكل', 'تم تحديد كامل محتوى الصفحة.');
+    }
+
+    function changeFontSize(step){
+      const bio = document.getElementById('bioText');
+      currentFontSize += step;
+      if(currentFontSize > 20) currentFontSize = 14;
+      bio.style.fontSize = currentFontSize + 'px';
+
+      sliderValue += 18;
+      if(sliderValue > 160) sliderValue = 40;
+      document.getElementById('sliderFill').style.width = sliderValue + 'px';
+    }
+
+    document.getElementById('modal').addEventListener('click', function(e){
+      if(e.target.id === 'modal'){
+        closeModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startAnimations();
+    });
+
+    function startAnimations(){
+      const revealItems = document.querySelectorAll('.reveal');
+      const leftItems = document.querySelectorAll('.slide-left');
+      const rightItems = document.querySelectorAll('.slide-right');
+      const scaleItems = document.querySelectorAll('.scale-in');
+
+      revealItems.forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.add('active');
+        }, i * 110);
+      });
+
+      leftItems.forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.add('active');
+        }, 180 + (i * 130));
+      });
+
+      rightItems.forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.add('active');
+        }, 260 + (i * 140));
+      });
+
+      scaleItems.forEach((el, i) => {
+        setTimeout(() => {
+          el.classList.add('active');
+        }, 340 + (i * 110));
+      });
+
+      setTimeout(() => {
+        document.getElementById('mainImage').classList.add('active');
+      }, 550);
+
+      setTimeout(() => {
+        document.getElementById('actionBox').classList.add('active');
+      }, 850);
+    }
+  </script>
+</body>
+</html>
